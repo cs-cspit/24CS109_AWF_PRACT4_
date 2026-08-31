@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskManager API Dashboard | Practical 4</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-icon">⚡</div>
+                <div>
+                    <h1>Task Manager <span class="badge">REST API</span></h1>
+                    <p class="subtitle">Practical 4: Express & Node.js Middleware CRUD Architecture</p>
+                </div>
+            </div>
+            <div class="server-status">
+                <span class="status-indicator live"></span>
+                <span>Server: <strong>http://localhost:3000</strong></span>
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <main class="main-grid">
+            <!-- Left Column: Add Task & Controls -->
+            <section class="card input-card">
+                <div class="card-header">
+                    <h2>✨ Create New Task</h2>
+                    <span class="http-badge post">POST /tasks</span>
+                </div>
+                
+                <form id="task-form" class="task-form">
+                    <div class="form-group">
+                        <label for="task-title">Task Title</label>
+                        <input 
+                            type="text" 
+                            id="task-title" 
+                            placeholder="e.g. Implement Express Error Handler..." 
+                            required
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="form-row">
+                        <label class="checkbox-label" for="task-completed">
+                            <input type="checkbox" id="task-completed">
+                            <span class="custom-checkbox"></span>
+                            <span>Mark as Completed</span>
+                        </label>
+                        <button type="submit" id="submit-btn" class="btn btn-primary">
+                            <span>Add Task</span>
+                            <span class="btn-icon">→</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- API Quick Test Actions -->
+                <div class="quick-actions">
+                    <h3>Quick API Endpoints Test</h3>
+                    <div class="action-buttons">
+                        <button id="btn-fetch-all" class="btn btn-secondary btn-sm">
+                            <span class="method-tag get">GET</span> /tasks
+                        </button>
+                        <button id="btn-test-404" class="btn btn-secondary btn-sm">
+                            <span class="method-tag notfound">404</span> Test Invalid Route
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Network & Console Inspector -->
+                <div class="console-box">
+                    <div class="console-header">
+                        <span>📡 Live API Activity</span>
+                        <button id="btn-clear-logs" class="btn-text">Clear</button>
+                    </div>
+                    <div id="console-logs" class="console-body">
+                        <div class="log-entry info">System ready. Waiting for requests...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Task List -->
+            <section class="card tasks-card">
+                <div class="card-header">
+                    <div>
+                        <h2>📋 Task List</h2>
+                        <p class="section-desc">Manage in-memory items via REST endpoints</p>
+                    </div>
+                    <div class="filter-pills">
+                        <button class="pill active" data-filter="all">All (<span id="count-all">0</span>)</button>
+                        <button class="pill" data-filter="pending">Pending (<span id="count-pending">0</span>)</button>
+                        <button class="pill" data-filter="completed">Done (<span id="count-done">0</span>)</button>
+                    </div>
+                </div>
+
+                <div id="task-list" class="task-list">
+                    <!-- Tasks will be rendered here dynamically -->
+                </div>
+
+                <div id="empty-state" class="empty-state hidden">
+                    <div class="empty-icon">📭</div>
+                    <h3>No tasks found</h3>
+                    <p>Create a new task to get started or reset the list.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div id="edit-modal" class="modal-backdrop hidden">
+        <div class="modal card">
+            <div class="card-header">
+                <h2>✏️ Update Task</h2>
+                <span class="http-badge put">PUT /tasks/:id</span>
+            </div>
+            <form id="edit-form" class="task-form">
+                <input type="hidden" id="edit-task-id">
+                <div class="form-group">
+                    <label for="edit-task-title">Task Title</label>
+                    <input type="text" id="edit-task-title" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label" for="edit-task-completed">
+                        <input type="checkbox" id="edit-task-completed">
+                        <span class="custom-checkbox"></span>
+                        <span>Completed</span>
+                    </label>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="btn-cancel-edit" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
